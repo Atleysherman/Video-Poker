@@ -3,17 +3,17 @@ RANKS = "23456789TJQKA"    # position in this string = rank number
 SUITS = "cdhs"             # position in this string = suit number
 PAYOUTS=[0,1,2,3,4,6,9,25,50,800]
 def parse_card(text):
-    text = text.strip()                     # drop  spaces
+    text = text.strip()                     
     if len(text) != 2:
         print("bad card")
         return null
-    rank = RANKS.index(text[0].upper())     # "A" → 12
-    suit = SUITS.index(text[1].lower())     # "h" → 2
-    return rank * 4 + suit                  # 12 * 4 + 2 = 50
+    rank = RANKS.index(text[0].upper())    
+    suit = SUITS.index(text[1].lower())     
+    return rank * 4 + suit                  
 
 
 def parse_hand(text):
-    cards = [parse_card(t) for t in text.split()]   # split on spaces, parse each
+    cards = [parse_card(t) for t in text.split()]   
     return cards
 
 def print_card(card):
